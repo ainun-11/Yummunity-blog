@@ -1,145 +1,139 @@
 # Yummunity
 
-A recipe site that does the shopping. Pick any of almost 800 recipes and every ingredient is already matched to real packs, in up to four brands and price points. Choose a brand line by line or flip the whole basket between thrifty and treat, skip what is already in your kitchen, and see what the dish costs a head before you buy anything. Add a second recipe and the packs are shared, with suggestions for meals that use up what is left over.
+**A recipe site that does the shopping.**
+
+Yummunity is a full-stack recipe discovery and grocery planning platform that connects nearly 800 recipes with ingredient-level product options, serving-based quantities, and customizable shopping baskets.
+
+Instead of simply browsing recipes, users can compare product options across price points, calculate costs per serving, account for ingredients already available at home, and combine multiple recipes into a single optimized grocery basket. The platform also recommends additional meals that reuse purchased ingredients to help reduce food waste.
 
 ## Features
 
-- **Shop this recipe**: every recipe lists the packs you need, scaled to your servings. Each line offers Value, Everyday, Premium and Specialist options from different brands, with the cook's own pick marked. You see how much of each pack the recipe uses and what is left over.
-- **Basket styles**: Thrifty, As cooked and Treat re-pick every line in one tap. Change any line by hand and the basket becomes your own mix.
-- **Your kitchen**: staples (salt, oil, flour...) start as already at home. Mark anything you have or need and it is remembered for every recipe you open.
-- **One basket for many recipes**: packs are merged across recipes, so two recipes that each need a little butter share one block. The basket shows the saving, which recipes each item is for, how much is spare, and lets you swap brands everywhere at once.
-- **Use what you are buying**: the basket suggests recipes that reuse the packs already in it, priced at only what they would add.
-- **Recipe library**: search, category chips, cuisine, time, budget (cost a head) and difficulty filters, sorting (including cheapest) and pagination, all kept in the URL so every view is shareable.
-- **Recipe pages**: servings shared between the shop and the at-the-stove checklist, step-by-step method with progress, related recipes.
-- **Threaded comments**: validated on the server, with replies from recipe authors highlighted.
-- **Cooks**: profiles with stats, top cuisines and their recipes.
-- **Cuisine index**: every cuisine with a cover photo and an A to Z directory.
-- **Pantry**: browse every ingredient by aisle or search, compare its brands and add any of them straight to the basket.
-- **Saved recipes**: bookmark anything and find it again under Saved.
-- **Quick search**: press `Ctrl K` (or `/`) anywhere for instant results with keyboard navigation.
-- Responsive from 360px up, keyboard accessible, and respects reduced-motion settings.
+### Recipe Discovery & Cooking
+- **Recipe library:** Explore nearly 800 recipes with search, category, cuisine, cooking time, cost-per-serving, and difficulty filters.
+- **Sorting and navigation:** Sort by newest, popularity, rating, preparation time, or lowest cost. Filters and pagination are reflected in shareable URLs.
+- **Interactive recipe pages:** Adjust servings, follow step-by-step cooking instructions, track progress with a cooking checklist, and explore related recipes.
+- **Quick search:** Search from anywhere using `Ctrl + K` or `/`, with keyboard navigation.
+- **Saved recipes:** Bookmark recipes for later.
 
-## Tech stack
+### Smart Grocery Planning
+- **Shop this recipe:** Automatically generate a grocery list with ingredient quantities scaled to the selected servings.
+- **Product comparisons:** Compare up to four product options per ingredient across Value, Everyday, Premium, and Specialist categories, including the cook's recommended choice.
+- **Basket styles:** Switch between Thrifty, As Cooked, and Treat to update product selections across the basket, with the flexibility to customize individual items.
+- **Cost transparency:** View ingredient prices, estimated cost per serving, package utilization, and leftover quantities.
+- **Your kitchen:** Track ingredients already available at home, including common pantry staples, and exclude them from purchases across recipes.
+- **Multi-recipe basket:** Combine shopping lists from multiple recipes, consolidate shared ingredients into common packages, and view savings and remaining quantities.
+- **Ingredient reuse:** Discover additional recipes that use ingredients already in the basket, with estimated incremental costs.
+- **Pantry browser:** Browse ingredients by aisle, compare available products, and add them directly to the basket.
 
-| Part   | Stack                                                                 |
-| ------ | --------------------------------------------------------------------- |
-| Web    | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion |
-| API    | NestJS 11, Prisma 6, class-validator                                  |
-| Data   | PostgreSQL 14+                                                         |
+### Community & Exploration
+- **Cook profiles:** Explore recipe creators, their recipes, statistics, and most frequently featured cuisines.
+- **Cuisine directory:** Browse cuisines through cover images and an alphabetical index.
+- **Threaded comments:** Participate in recipe discussions with nested replies, server-side validation, and highlighted responses from recipe authors.
 
-## Getting started
+### Accessibility & Experience
+- Responsive layouts supporting screens from 360px upward.
+- Keyboard-accessible navigation and interactions.
+- Reduced-motion preferences respected throughout the interface.
+- Interactive transitions and animations using Motion.
 
-### Prerequisites
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js 16 (App Router), React 19, TypeScript |
+| Styling & Animation | Tailwind CSS 4, Motion |
+| Backend | NestJS 11, class-validator |
+| ORM | Prisma 6 |
+| Database | PostgreSQL 14+ |
+
+## Run It Yourself
+
+Yummunity can be downloaded and run locally using Node.js and PostgreSQL.
+
+### 1. Prerequisites
+
+Ensure you have the following installed:
 
 - Node.js 20.9 or newer
-- PostgreSQL running locally (or any connection string you can reach)
+- npm
+- PostgreSQL 14 or newer
+- Git
 
-### 1. Configure environment
+### 2. Clone the Repository
+
+```bash
+git clone https://github.com/ainun-11/Yummunity-blog.git
+cd Yummunity-blog
+```
+
+Alternatively, select **Code → Download ZIP** on GitHub, extract the archive, and open the project folder in your terminal.
+
+### 3. Configure the Environment
+
+Copy the provided environment templates:
 
 ```bash
 cp server/.env.example server/.env
 cp client/.env.example client/.env.local
 ```
 
-Edit `server/.env` so `DATABASE_URL` points at your database. The default expects user `postgres`, password `postgres` and a database called `yummunity`:
+Configure `DATABASE_URL` in `server/.env` to point to your PostgreSQL database.
+
+The default configuration expects a database named `yummunity`, which you can create using:
 
 ```sql
 CREATE DATABASE yummunity;
 ```
 
-### 2. Install, migrate and seed
+### 4. Install and Set Up
+
+From the project root, run:
 
 ```bash
 npm run setup
 ```
 
-This installs dependencies for the root, `server` and `client`, applies the Prisma migrations and seeds the database with recipes, cooks, comments, ingredients and products.
+This installs the required dependencies, applies Prisma database migrations, and seeds the database with recipes, ingredients, products, cooks, and comments.
 
-### 3. Run
+### 5. Start the Application
 
 ```bash
 npm run dev
 ```
 
-- Website: http://localhost:3000
-- API: http://localhost:4000/api
+Once running, access:
 
-## Scripts
+- **Website:** http://localhost:3000
+- **API:** http://localhost:4000/api
 
-Run these from the repository root.
+### 6. Build for Production
 
-| Command            | What it does                                          |
-| ------------------ | ----------------------------------------------------- |
-| `npm run setup`    | Install everything, migrate and seed the database     |
-| `npm run dev`      | Start the API and the website together in watch mode  |
-| `npm run build`    | Production build of both apps                         |
-| `npm run start`    | Serve the production builds                           |
-| `npm run db:setup` | Apply migrations and seed                             |
-| `npm run db:reset` | Drop all data, re-run migrations and seed again       |
-| `npm run lint`     | Lint and type-check both apps                         |
+To generate production builds:
 
-## Environment variables
-
-**server/.env**
-
-| Variable       | Default                                                               | Purpose                         |
-| -------------- | --------------------------------------------------------------------- | ------------------------------- |
-| `DATABASE_URL` | `postgresql://postgres:postgres@localhost:5432/yummunity?schema=public` | PostgreSQL connection string    |
-| `PORT`         | `4000`                                                                | API port                        |
-| `CORS_ORIGIN`  | `http://localhost:3000`                                               | Allowed origins, comma separated |
-
-**client/.env.local**
-
-| Variable              | Default                     | Purpose          |
-| --------------------- | --------------------------- | ---------------- |
-| `NEXT_PUBLIC_API_URL` | `http://localhost:4000/api` | Base URL of the API |
-
-## Project structure
-
-```
-client/                Next.js website
-  src/app/             Routes: home, recipes, cuisines, cooks, pantry, basket, saved, about
-  src/components/      UI building blocks (site chrome, recipe, shop, author)
-  src/lib/             API client, types, pricing, basket and kitchen stores
-server/                NestJS API
-  src/                 Modules: recipes, categories, authors, comments, shop
-  prisma/schema.prisma Database schema
-  prisma/migrations/   SQL migrations
-  prisma/seed.ts       Seed script
-  prisma/catalog.ts    Measure parsing and product range generation
-  prisma/data/         Recipe, category and ingredient source data
+```bash
+npm run build
 ```
 
-## API
+To start the production builds:
 
-All routes are prefixed with `/api`.
+```bash
+npm run start
+```
 
-| Method | Route                       | Description                                                                 |
-| ------ | --------------------------- | --------------------------------------------------------------------------- |
-| GET    | `/recipes`                  | List recipes. Query: `q`, `category`, `cuisine`, `author`, `difficulty`, `maxMinutes`, `maxCost` (a head), `sort` (`latest`, `popular`, `top`, `quickest`, `cheapest`), `page`, `limit` |
-| GET    | `/recipes/featured`         | Editor's picks                                                              |
-| GET    | `/recipes/trending`         | Most viewed recipes                                                         |
-| GET    | `/recipes/:slug`            | Full recipe with author, category and ingredient lines with their products  |
-| GET    | `/recipes/:slug/related`    | Similar recipes                                                             |
-| POST   | `/recipes/:slug/views`      | Record a view                                                               |
-| GET    | `/categories`               | Categories with recipe counts                                               |
-| GET    | `/cuisines`                 | Cuisines with counts and a cover image                                      |
-| GET    | `/authors`                  | Cooks, paginated                                                            |
-| GET    | `/authors/:slug`            | Cook profile with stats                                                     |
-| GET    | `/comments?recipeId=`       | Threaded comments for a recipe                                              |
-| POST   | `/comments`                 | Add a comment or reply                                                      |
-| GET    | `/aisles`                   | Shop aisles with ingredient counts                                          |
-| GET    | `/ingredients`              | Ingredients with product counts and lowest price. Query: `aisle`, `q`, `page`, `limit` |
-| GET    | `/ingredients/:slug`        | An ingredient with all its products and recipes that use it                 |
-| GET    | `/pairings`                 | Recipes sharing the most ingredients with a basket. Query: `ingredients` (ids), `exclude` (slugs) |
-| GET    | `/stats`                    | Site totals                                                                 |
+For deployment, configure a hosted PostgreSQL database, set the backend's `DATABASE_URL`, `PORT`, and `CORS_ORIGIN`, and configure the frontend's `NEXT_PUBLIC_API_URL` to point to the deployed API.
 
-## Data and credits
+The frontend and backend can be deployed separately to hosting services supporting Next.js and Node.js applications. Apply the Prisma migrations and seed the database before using the deployed application.
 
-Recipes, food photography and ingredient images come from [TheMealDB](https://www.themealdb.com), an open, crowd-sourced recipe database.
+## Data & Credits
 
-Everything else is demo data made up by the seed script: the cooks, their bios, ratings, view counts, comments, brands, products and prices. No real people or real brands appear on the site. Cook avatars are illustrations drawn with [DiceBear](https://www.dicebear.com) using the Notionists style by Zoish (CC0 1.0). Checkout is a demo and does not take payment.
+Recipe content, food photography, and ingredient images are sourced from [TheMealDB](https://www.themealdb.com), an open, community-driven recipe database.
+
+Cook profiles, biographies, ratings, view counts, comments, brands, product listings, and prices are generated as demonstration data. They do not represent real individuals, brands, or live retail prices.
+
+Cook avatars are generated using [DiceBear](https://www.dicebear.com), featuring the Notionists illustration style by Zoish (CC0 1.0).
+
+**Yummunity is a demonstration platform.** Its checkout functionality does not process real purchases or payments.
 
 ## License
 
-[MIT](LICENSE)
+This project is licensed under the [MIT License](LICENSE).
