@@ -7,84 +7,152 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id        Int      @id @default(autoincrement())
-  name      String   @db.VarChar(255)
-  slug      String   @db.VarChar(255)
-  email     String   @unique
-  password  String   @db.VarChar(255)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  posts     Post[]
-  profile   Profile?
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
 }
 
-model Profile {
-  id         Int     @id @default(autoincrement())
-  image      String? @db.VarChar(255)
-  bio        String?
-  definition String? @db.VarChar(255)
-  userId     Int     @unique
-  user       User    @relation(fields: [userId], references: [id])
+enum Tier {
+  BUDGET
+  STANDARD
+  PREMIUM
+  SPECIALIST
 }
 
-model Post {
-  id          Int                 @id @default(autoincrement())
-  authorId    Int
-  title       String
-  slug        String
-  image       String?             @db.VarChar(255)
-  content     String
-  editorsPick Boolean             @default(false)
-  createdAt   DateTime            @default(now())
-  updatedAt   DateTime            @updatedAt
-  views       Int                 @default(0)
-  categories  CategoriesOnPosts[]
-  comments    Comment[]
-  author      User                @relation(fields: [authorId], references: [id])
+enum Unit {
+  G
+  ML
+  EACH
+}
 
-  @@unique([authorId, title])
+model Author {
+  id       Int      @id @default(autoincrement())
+  name     String   @db.VarChar(120)
+  slug     String   @unique @db.VarChar(140)
+  role     String   @db.VarChar(80)
+  location String   @db.VarChar(120)
+  bio      String
+  joinedAt DateTime @default(now())
+  recipes  Recipe[]
+}
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(80)
+  slug        String   @unique @db.VarChar(80)
+  image       String   @db.VarChar(255)
+  description String
+  recipes     Recipe[]
+}
+
+model Recipe {
+  id             Int                @id @default(autoincrement())
+  title          String             @db.VarChar(200)
+  slug           String             @unique @db.VarChar(220)
+  excerpt        String
+  image          String             @db.VarChar(255)
+  cuisine        String             @db.VarChar(80)
+  prepMinutes    Int
+  cookMinutes    Int
+  totalMinutes   Int
+  servings       Int
+  difficulty     Difficulty
+  steps          String[]
+  tags           String[]
+  video          String?            @db.VarChar(255)
+  featured       Boolean            @default(false)
+  views          Int                @default(0)
+  rating         Float              @default(0)
+  ratingCount    Int                @default(0)
+  /// Upfront price of the cook's picks, in GBP
+  basketPrice    Float              @default(0)
+  /// Value of the ingredients actually used, per serving, in GBP
+  costPerServing Float              @default(0)
+  publishedAt    DateTime           @default(now())
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  authorId       Int
+  categoryId     Int
+  author         Author             @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  category       Category           @relation(fields: [categoryId], references: [id])
+  ingredients    RecipeIngredient[]
+  comments       Comment[]
+
+  @@index([publishedAt])
+  @@index([categoryId])
+  @@index([cuisine])
+  @@index([authorId])
+  @@index([views])
+  @@index([totalMinutes])
+  @@index([costPerServing])
+}
+
+model Ingredient {
+  id          Int                @id @default(autoincrement())
+  name        String             @db.VarChar(120)
+  slug        String             @unique @db.VarChar(140)
+  image       String             @db.VarChar(255)
+  aisle       String             @db.VarChar(60)
+  unit        Unit
+  staple      Boolean            @default(false)
+  purchasable Boolean            @default(true)
+  description String?
+  products    Product[]
+  recipeLines RecipeIngredient[]
+
+  @@index([aisle])
+}
+
+model Product {
+  id           Int                @id @default(autoincrement())
+  slug         String             @unique @db.VarChar(200)
+  name         String             @db.VarChar(160)
+  brand        String             @db.VarChar(80)
+  tier         Tier
+  packSize     Float
+  price        Float
+  compareAt    Float?
+  description  String
+  badges       String[]
+  rating       Float
+  reviewCount  Int
+  ingredientId Int
+  ingredient   Ingredient         @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+  cookPicks    RecipeIngredient[]
+
+  @@index([ingredientId])
+}
+
+model RecipeIngredient {
+  id            Int        @id @default(autoincrement())
+  position      Int
+  label         String     @db.VarChar(160)
+  measure       String     @db.VarChar(120)
+  /// Amount needed in the ingredient's unit, for the recipe's default servings. Null when the measure cannot be read.
+  amount        Float?
+  recipeId      Int
+  ingredientId  Int
+  cookProductId Int?
+  recipe        Recipe     @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  ingredient    Ingredient @relation(fields: [ingredientId], references: [id])
+  cookProduct   Product?   @relation(fields: [cookProductId], references: [id])
+
+  @@index([recipeId])
+  @@index([ingredientId])
 }
 
 model Comment {
   id        Int       @id @default(autoincrement())
-  name      String    @db.VarChar(255)
+  name      String    @db.VarChar(60)
   email     String    @db.VarChar(255)
-  postId    Int
   content   String
-  parentId  Int?
   createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  parent    Comment?  @relation("CommentChildren", fields: [parentId], references: [id])
-  children  Comment[] @relation("CommentChildren")
-  post      Post      @relation(fields: [postId], references: [id])
-}
+  recipeId  Int
+  parentId  Int?
+  recipe    Recipe    @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  parent    Comment?  @relation("Replies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[] @relation("Replies")
 
-model Category {
-  id    Int                 @id @default(autoincrement())
-  name  String              @db.VarChar(255)
-  slug  String              @db.VarChar(255)
-  posts CategoriesOnPosts[]
-}
-
-model CategoriesOnPosts {
-  postId     Int
-  categoryId Int
-  category   Category @relation(fields: [categoryId], references: [id])
-  post       Post     @relation(fields: [postId], references: [id])
-
-  @@id([postId, categoryId])
-}
-
-model Product {
-  id        Int      @id @default(autoincrement())
-  name      String   @db.VarChar(255)
-  slug      String   @db.VarChar(255)
-  image     String
-  isNew     Boolean  @default(false)
-  short     String?  @db.VarChar(255)
-  price     Float
-  discount  Float?   @default(0)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  @@index([recipeId])
 }

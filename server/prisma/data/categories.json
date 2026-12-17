@@ -1,0 +1,16 @@
+[
+  { "name": "Beef", "slug": "beef", "image": "https://www.themealdb.com/images/category/beef.png", "description": "Slow braises, quick stir-fries and the occasional proper steak night." },
+  { "name": "Chicken", "slug": "chicken", "image": "https://www.themealdb.com/images/category/chicken.png", "description": "The weeknight workhorse: roasted, grilled, curried and stuffed." },
+  { "name": "Dessert", "slug": "dessert", "image": "https://www.themealdb.com/images/category/dessert.png", "description": "Cakes, tarts, puddings and everything worth saving room for." },
+  { "name": "Lamb", "slug": "lamb", "image": "https://www.themealdb.com/images/category/lamb.png", "description": "Shoulders that fall apart, chops with char and spiced mince." },
+  { "name": "Miscellaneous", "slug": "miscellaneous", "image": "https://www.themealdb.com/images/category/miscellaneous.png", "description": "The odds and ends that refuse to fit anywhere else." },
+  { "name": "Pasta", "slug": "pasta", "image": "https://www.themealdb.com/images/category/pasta.png", "description": "Long, short, baked or tossed. Dinner in the time it takes to boil water." },
+  { "name": "Pork", "slug": "pork", "image": "https://www.themealdb.com/images/category/pork.png", "description": "Crackling, belly, ribs and the sausages that make a Sunday." },
+  { "name": "Seafood", "slug": "seafood", "image": "https://www.themealdb.com/images/category/seafood.png", "description": "Fish and shellfish, from simple pan-fries to coastal stews." },
+  { "name": "Side", "slug": "side", "image": "https://www.themealdb.com/images/category/side.png", "description": "Breads, salads, potatoes and the dishes that steal the show." },
+  { "name": "Starter", "slug": "starter", "image": "https://www.themealdb.com/images/category/starter.png", "description": "Small plates and soups to open the meal." },
+  { "name": "Vegan", "slug": "vegan", "image": "https://www.themealdb.com/images/category/vegan.png", "description": "Fully plant-based cooking with no compromise on flavour." },
+  { "name": "Vegetarian", "slug": "vegetarian", "image": "https://www.themealdb.com/images/category/vegetarian.png", "description": "Meat-free mains built around vegetables, grains and cheese." },
+  { "name": "Breakfast", "slug": "breakfast", "image": "https://www.themealdb.com/images/category/breakfast.png", "description": "Pancakes, eggs and slow weekend mornings." },
+  { "name": "Goat", "slug": "goat", "image": "https://www.themealdb.com/images/category/goat.png", "description": "Curries and stews where goat is the star." }
+]

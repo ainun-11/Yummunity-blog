@@ -1,12 +1,26 @@
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service';
+import { PrismaService } from './prisma/prisma.service';
 
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @Get('health')
+  health() {
+    return { status: 'ok' };
+  }
+
+  @Get('stats')
+  async stats() {
+    const [recipes, authors, comments, cuisines, ingredients, products, brands] = await Promise.all([
+      this.prisma.recipe.count(),
+      this.prisma.author.count(),
+      this.prisma.comment.count(),
+      this.prisma.recipe.groupBy({ by: ['cuisine'] }),
+      this.prisma.ingredient.count({ where: { purchasable: true } }),
+      this.prisma.product.count(),
+      this.prisma.product.groupBy({ by: ['brand'] }),
+    ]);
+    return { recipes, authors, comments, cuisines: cuisines.length, ingredients, products, brands: brands.length };
   }
 }

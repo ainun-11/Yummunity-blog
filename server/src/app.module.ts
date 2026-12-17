@@ -1,15 +1,23 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { PostsModule } from './posts/posts.module';
-import { UsersModule } from './users/users.module';
-import { ProductsModule } from './products/products.module';
+import { AuthorsModule } from './authors/authors.module';
 import { CategoriesModule } from './categories/categories.module';
 import { CommentsModule } from './comments/comments.module';
+import { PrismaModule } from './prisma/prisma.module';
+import { ShopModule } from './shop/shop.module';
+import { RecipesModule } from './recipes/recipes.module';
 
 @Module({
-  imports: [PostsModule, UsersModule, ProductsModule, CategoriesModule, CommentsModule],
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    PrismaModule,
+    RecipesModule,
+    CategoriesModule,
+    AuthorsModule,
+    CommentsModule,
+    ShopModule,
+  ],
   controllers: [AppController],
-  providers: [AppService],
 })
 export class AppModule {}

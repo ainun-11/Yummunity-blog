@@ -1,27 +1,25 @@
-# Node
+# Dependencies
 node_modules/
-npm-debug.log*
-yarn.lock
-pnpm-lock.yaml
 
-# Next.js
+# Builds
 client/.next/
 client/out/
-
-# NestJS / build
 server/dist/
+*.tsbuildinfo
+next-env.d.ts
 coverage/
 
 # Env & secrets
 .env
 .env.*
-!*.example
+!.env.example
 
-
-server/prisma/*.db
-server/prisma/*.sqlite
-
-
-.DS_Store
+# Logs & OS
 *.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editors
 .vscode/
+.idea/
